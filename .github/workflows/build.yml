@@ -11,7 +11,7 @@ jobs:
   test:
     uses: Les-Chauffagistes/deploy/.github/workflows/test.yml@9f247961240048bbf11a3a3663396cf9122c55d7
     with:
-      python-version: '3.12'
+      python-version: '3.13'
     secrets: inherit
 
 
