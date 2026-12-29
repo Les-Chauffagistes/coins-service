@@ -4,6 +4,7 @@ from prisma.errors import UniqueViolationError
 from prisma.models import Claim, Currency
 from datetime import datetime, timezone
 
+from ...account_deletion import lock_writable_accounts
 from ..errors import CurrencyNotFoundError
 from ..services.transaction import add_to_wallet
 
@@ -59,6 +60,7 @@ async def claim(db: Prisma, user: User, currency_name: str):
     user_id = int(user.user_id)
 
     async with db.tx() as tx:
+        await lock_writable_accounts(tx, user_id)
         last_claim = await get_last_claim(tx, user, currency)
         now = datetime.now(timezone.utc)
         claimable = _compute_claimable(now, last_claim, currency)

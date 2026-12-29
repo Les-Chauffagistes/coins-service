@@ -68,3 +68,11 @@ model IdempotencyKey {
     @@id([key, userId])
     @@map("idempotency_key")
 }
+
+/// Comptes supprimés chez auth-service : plus aucune écriture n'est acceptée pour ces ids.
+model DeletedAccount {
+    userId    Int      @id
+    deletedAt DateTime @default(now())
+
+    @@map("deleted_account")
+}

@@ -9,6 +9,10 @@ export DATABASE_URL="postgresql://${DB_USER}:${DB_PASSWORD}@${DB_HOST}:5432/${DB
 API_TOKEN=$(cat /run/secrets/api_key)
 JWT_SECRET=$(cat /run/secrets/jwt_secret)
 export API_TOKEN JWT_SECRET
+if [ -f /run/secrets/deletion_token ]; then
+  DELETION_TOKEN=$(cat /run/secrets/deletion_token)
+  export DELETION_TOKEN
+fi
 
 until prisma migrate deploy; do
   echo "DB pas prête, nouvel essai dans 2s..."

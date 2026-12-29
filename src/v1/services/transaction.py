@@ -2,6 +2,7 @@ from chauff_cmn.models import User
 from prisma import Prisma
 from prisma.models import Currency
 
+from ...account_deletion import lock_writable_accounts
 from ..errors import CurrencyNotFoundError, CurrencyValueError, WalletNotFoundError
 from ..services.log import add_record, add_record_by_id
 from ..services.idempotency import store_idempotency_key
@@ -71,6 +72,8 @@ async def credit_wallet(tx: Prisma, user: User, amount: int, currency_name: str,
     if amount <= 0:
         raise CurrencyValueError("Value must be strictly positive.")
 
+    await lock_writable_accounts(tx, int(user.user_id))
+
     currency = await tx.currency.find_unique(where = {"name": currency_name})
     if not currency:
         raise CurrencyNotFoundError()
@@ -88,6 +91,8 @@ async def credit(prisma: Prisma, user: User, amount: int, currency_name: str, so
 async def burn_wallet(tx: Prisma, user: User, amount: int, currency_name: str, destination: str, reason: str):
     if amount <= 0:
         raise CurrencyValueError("Value must be strictly positive.")
+
+    await lock_writable_accounts(tx, int(user.user_id))
 
     currency = await tx.currency.find_unique(where = {"name": currency_name})
     if not currency:
@@ -115,6 +120,8 @@ async def transfer_wallet(tx: Prisma, from_user_id: int, to_user_id: int, amount
     """
     if amount <= 0:
         raise CurrencyValueError("Value must be strictly positive.")
+
+    await lock_writable_accounts(tx, from_user_id, to_user_id)
 
     currency = await tx.currency.find_unique(where = {"name": currency_name})
     if not currency:

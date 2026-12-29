@@ -1,4 +1,5 @@
 from os import getenv
+from src.account_deletion import start_deletion_consumer, stop_deletion_consumer
 from src.database.prisma import close_prisma, init_prisma
 from src.middlewares.logger import error_handler
 from src.middlewares.cors import cors_middleware
@@ -20,6 +21,8 @@ async def _shutdown_tracing(app: Application) -> None:
 
 
 app.on_startup.append(init_prisma) # enregistre prisma dans app["prisma"]
+app.on_startup.append(start_deletion_consumer) # après init_prisma
+app.on_cleanup.append(stop_deletion_consumer) # avant close_prisma
 app.on_cleanup.append(close_prisma)
 app.on_cleanup.append(_shutdown_tracing)
 routes = RouteTableDef()
