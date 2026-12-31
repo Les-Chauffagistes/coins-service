@@ -137,6 +137,7 @@ aiohttp==3.14.3 \
     # via
     #   -r requirements.in
     #   aiohttp-cors
+    #   chauff-cmn
 aiohttp-cors==0.8.1 \
     --hash=sha256:3180cf304c5c712d626b9162b195b1db7ddf976a2a25172b35bb2448b890a80d \
     --hash=sha256:ccacf9cb84b64939ea15f859a146af1f662a6b1d68175754a07315e305fb1403
@@ -318,9 +319,9 @@ charset-normalizer==3.4.9 \
     --hash=sha256:fa36ec09ef71d158186bc79e359ff5fdd6e7996fe8ab638f00d6b93139ba4fcf \
     --hash=sha256:fe2c7201c642b7c308f1675355ad7ff7b66acfe3541625efe5a3ad38f29d6115
     # via requests
-chauff-cmn==0.1.0 \
-    --hash=sha256:45de1013116b1155e501127ea3cedb88b1ead42c8f8d780445bcf68b98b9d8ae \
-    --hash=sha256:ad17e1042106ccaf9d93964c177dc49e7f0b470737db0c15e45d10ee7e2f1c5a
+chauff-cmn[aiohttp]==0.4.36 \
+    --hash=sha256:0c85dddd08d7093d7cb2898c81c7c01da280be07b1d77662d8201bb34a2c93cc \
+    --hash=sha256:adf98ddaf786137f5ece9423809aa3745cba7ce68684053f6567fbd97e71dfcc
     # via -r requirements.in
 click==8.4.2 \
     --hash=sha256:9a6cea6e60b17ebe0a44c5cc636d94f09bd66142c1cd7d8b4cd731c4917a15f6 \
